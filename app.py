@@ -1,6 +1,7 @@
 import streamlit as st
 from generador import generar_ficha, ficha_a_markdown
 from exportador_word import exportar_word
+from exportador_pdf import exportar_pdf
 
 # Configuración de la página
 st.set_page_config(
@@ -155,7 +156,7 @@ if "resultado" in st.session_state:
 
     st.subheader("Descargar ficha de ejercicios")
 
-    col_md, col_word = st.columns(2)
+    col_md, col_word, col_pdf = st.columns(3)
 
     with col_md:
         st.download_button(
@@ -184,4 +185,24 @@ if "resultado" in st.session_state:
             except Exception:
                 st.error(
                     "No se pudo preparar el documento Word."
+                )
+
+    with col_pdf:
+        if "ficha" in st.session_state:
+            try:
+                documento_pdf = exportar_pdf(
+                    st.session_state["ficha"]
+                )
+
+                st.download_button(
+                    label="Descargar PDF",
+                    data=documento_pdf,
+                    file_name="ejercicios_genejec.pdf",
+                    mime="application/pdf",
+                    on_click="ignore"
+                )
+
+            except Exception:
+                st.error(
+                    "No se pudo preparar el documento PDF."
                 )
