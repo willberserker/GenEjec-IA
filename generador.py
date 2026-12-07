@@ -175,6 +175,10 @@ def generar_ejercicios(
         localidad,
         referencia
     )
+    return ficha_a_markdown(ficha)
+
+
+def ficha_a_markdown(ficha):
     resultados = verificar_ficha(ficha)
 
     estados = {

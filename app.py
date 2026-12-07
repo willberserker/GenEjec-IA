@@ -1,5 +1,6 @@
 import streamlit as st
-from generador import generar_ejercicios
+from generador import generar_ficha, ficha_a_markdown
+from exportador_word import exportar_word
 
 # Configuración de la página
 st.set_page_config(
@@ -114,7 +115,7 @@ if generar:
 
             try:
 
-                resultado = generar_ejercicios(
+                ficha = generar_ficha(
                     grado=grado,
                     tema=tema,
                     tipo=tipo,
@@ -125,6 +126,9 @@ if generar:
                     referencia=referencia
                 )
 
+                resultado = ficha_a_markdown(ficha)
+
+                st.session_state["ficha"] = ficha
                 st.session_state["resultado"] = resultado
 
                 st.success("Ejercicios generados correctamente.")
@@ -149,9 +153,35 @@ if "resultado" in st.session_state:
         "de utilizarlos en tus sesiones de aprendizaje."
     )
 
-    st.download_button(
-        label="Descargar ejercicios",
-        data=st.session_state["resultado"],
-        file_name="ejercicios_genejec.md",
-        mime="text/markdown"
-    )
+    st.subheader("Descargar ficha de ejercicios")
+
+    col_md, col_word = st.columns(2)
+
+    with col_md:
+        st.download_button(
+            label="Descargar Markdown",
+            data=st.session_state["resultado"],
+            file_name="ejercicios_genejec.md",
+            mime="text/markdown",
+            on_click="ignore"
+        )
+
+    with col_word:
+        if "ficha" in st.session_state:
+            try:
+                documento_word = exportar_word(
+                    st.session_state["ficha"]
+                )
+
+                st.download_button(
+                    label="Descargar Word",
+                    data=documento_word,
+                    file_name="ejercicios_genejec.docx",
+                    mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    on_click="ignore"
+                )
+
+            except Exception:
+                st.error(
+                    "No se pudo preparar el documento Word."
+                )
