@@ -1,0 +1,9 @@
+# Configuración visual de GenEjec IA
+
+[theme]
+base = "dark"
+primaryColor = "#00C8FF"
+backgroundColor = "#0B1019"
+secondaryBackgroundColor = "#192B40"
+textColor = "#F1F5F9"
+font = "sans serif"

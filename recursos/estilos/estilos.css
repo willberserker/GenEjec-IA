@@ -1,0 +1,1181 @@
+/* ==========================================
+   GEN EJEC IA - ESTILOS GENERALES
+   ========================================== */
+
+/* 1. Paleta de colores */
+
+:root {
+    --fondo-principal: #080D16;
+    --fondo-panel: #111C2E;
+    --azul-principal: #007BFF;
+    --azul-celeste: #00C8FF;
+    --texto-principal: #F1F5F9;
+    --texto-secundario: #94A3B8;
+}
+
+
+/* 2. Fondo general de la aplicación */
+
+.stApp {
+    background: radial-gradient(
+        ellipse at top,
+        #142B49 0%,
+        #080D16 65%
+    );
+    color: var(--texto-principal);
+}
+
+
+/* 3. Barra superior */
+
+[data-testid="stHeader"] {
+    background: rgba(8, 13, 22, 0.90);
+    border-bottom: 1px solid #20354D;
+}
+
+
+/* 4. Contenedor principal */
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1200px;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+
+/* 5. Títulos principales */
+
+h1 {
+    color: var(--texto-principal) !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+
+/* 6. Títulos secundarios */
+
+h2, h3 {
+    color: var(--azul-celeste) !important;
+    font-weight: 700 !important;
+}
+
+
+/* 7. Botones principales */
+
+.stButton > button {
+    background: linear-gradient(
+        135deg,
+        #007BFF,
+        #0052B4
+    );
+    color: white;
+    border: 1px solid #00C8FF;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+
+/* 8. Efecto al pasar el cursor */
+
+.stButton > button:hover {
+    background: #0069D9;
+    color: white;
+    border-color: #00C8FF;
+    box-shadow: 0 0 18px rgba(0, 200, 255, 0.35);
+}
+
+
+/* 9. Botones de descarga */
+
+.stDownloadButton > button {
+    background: #111C2E;
+    color: #F1F5F9;
+    border: 1px solid #007BFF;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.stDownloadButton > button:hover {
+    background: #17365D;
+    color: white;
+    border-color: #00C8FF;
+}
+
+
+/* 10. Líneas divisorias */
+
+hr {
+    border-color: #20354D !important;
+}
+/* 11. Portada principal */
+
+.portada-principal {
+    padding: 35px 0;
+}
+
+.portada-etiqueta {
+    color: #00C8FF;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.portada-titulo {
+    color: #FFFFFF !important;
+    font-size: 64px !important;
+    font-weight: 800 !important;
+    margin-bottom: 10px;
+}
+
+.portada-titulo span {
+    color: #00C8FF;
+}
+
+.portada-subtitulo {
+    color: #F1F5F9 !important;
+    font-size: 26px !important;
+    font-weight: 600;
+}
+
+.portada-descripcion {
+    color: #B8C7DA;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.portada-eslogan {
+    color: #00C8FF;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 768px) {
+
+    .portada-titulo {
+        font-size: 42px !important;
+    }
+
+    .portada-subtitulo {
+        font-size: 22px !important;
+    }
+
+}
+/* Fondo y contraste del logotipo */
+
+[data-testid="stImage"] img {
+    background: radial-gradient(
+        ellipse at center,
+        #F1F8FF 0%,
+        #C9E5FA 55%,
+        #789DBF 100%
+    );
+
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 20px;
+
+    border: 1px solid rgba(0, 200, 255, 0.35);
+
+    box-shadow: 0 0 30px rgba(0, 140, 255, 0.18);
+}
+/* Botón principal de generación de ejercicios */
+
+[data-testid="stFormSubmitButton"] button {
+    background: linear-gradient(
+        90deg,
+        #005FCC,
+        #008FE5
+    );
+
+    color: #FFFFFF;
+    border: 1px solid #00C8FF;
+    border-radius: 10px;
+
+    min-height: 55px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.25);
+
+    transition: all 0.25s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+[data-testid="stFormSubmitButton"] button:hover {
+    background: #00C8FF;
+    color: #0B1019;
+    border-color: #00C8FF;
+
+    box-shadow: 0 0 22px rgba(0, 200, 255, 0.45);
+
+    transform: translateY(-2px);
+}
+
+/* Efecto al presionar el botón */
+
+[data-testid="stFormSubmitButton"] button:active {
+    transform: translateY(0);
+}
+/* ==========================================
+   COLORES DE LOS NIVELES DE DIFICULTAD
+   ========================================== */
+
+/* Nivel básico */
+
+[data-testid="stNumberInput"]:has(input[aria-label="Nivel básico"]) {
+    --color-nivel: #4ADE80;
+}
+
+/* Nivel intermedio */
+
+[data-testid="stNumberInput"]:has(input[aria-label="Nivel intermedio"]) {
+    --color-nivel: #FBBF24;
+}
+
+/* Nivel avanzado */
+
+[data-testid="stNumberInput"]:has(input[aria-label="Nivel avanzado"]) {
+    --color-nivel: #F87171;
+}
+
+/* Estilo de los nombres de los niveles */
+
+[data-testid="stNumberInput"] label p {
+    color: var(--color-nivel, #F1F5F9);
+    font-weight: 700;
+}
+
+/* Borde inferior de los campos numéricos */
+
+[data-testid="stNumberInput"] [data-baseweb="input"] {
+    border-bottom: 2px solid var(--color-nivel, #36536F);
+}
+
+/* Color de los botones de incremento y reducción */
+
+[data-testid="stNumberInput"] button {
+    color: var(--color-nivel, #F1F5F9);
+}
+/* ==========================================
+   BARRA DE NAVEGACIÓN SUPERIOR
+   ========================================== */
+
+.barra-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 24px;
+    margin-bottom: 30px;
+    background: #101B2B;
+    border: 1px solid #20354D;
+    border-bottom: 2px solid #00C8FF;
+    border-radius: 10px;
+}
+
+/* Nombre de la aplicación */
+
+.marca-navegacion {
+    font-size: 25px;
+    font-weight: 800;
+    color: #F1F5F9;
+    letter-spacing: 1px;
+}
+
+.marca-navegacion span {
+    color: #00C8FF;
+}
+
+/* Enlaces de navegación */
+
+.enlaces-navegacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 25px;
+}
+
+.enlaces-navegacion a {
+    color: #CBD5E1 !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.25s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+.enlaces-navegacion a:hover {
+    color: #00C8FF !important;
+    text-shadow: 0 0 12px rgba(0, 200, 255, 0.5);
+}
+
+/* Desplazamiento suave */
+
+html {
+    scroll-behavior: smooth;
+}
+/* ==========================================
+   BARRA DE NAVEGACIÓN FIJA
+   ========================================== */
+
+.barra-navegacion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 999999;
+    box-sizing: border-box;
+    margin: 0;
+    border-radius: 0;
+    padding: 18px 5%;
+    background: rgba(11, 16, 25, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Espacio para evitar que la barra cubra la portada */
+
+.block-container {
+    padding-top: 110px !important;
+}
+
+/* Separación al navegar entre secciones */
+
+#inicio,
+#generador,
+#acerca-de {
+    scroll-margin-top: 110px;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 600px) {
+    .barra-navegacion {
+        justify-content: center;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .enlaces-navegacion {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .block-container {
+        padding-top: 150px !important;
+    }
+
+    #inicio,
+    #generador,
+    #acerca-de {
+        scroll-margin-top: 150px;
+    }
+}
+/* ==========================================
+   TARJETAS DE CARACTERÍSTICAS
+   ========================================== */
+
+.caracteristicas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 15px 0 30px 0;
+}
+
+.tarjeta-caracteristica {
+    background: linear-gradient(
+        145deg,
+        #14243A,
+        #0E1725
+    );
+    border: 1px solid #28435D;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Iconos de las tarjetas */
+
+.icono-caracteristica {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+/* Títulos */
+
+.tarjeta-caracteristica h3 {
+    color: #00C8FF !important;
+    font-size: 17px !important;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Descripciones */
+
+.tarjeta-caracteristica p {
+    color: #B6C8DD !important;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Efecto al pasar el cursor */
+
+.tarjeta-caracteristica:hover {
+    transform: translateY(-6px);
+    border-color: #00C8FF;
+    box-shadow: 0 0 22px rgba(0, 200, 255, 0.2);
+}
+
+/* Adaptación a tablets */
+
+@media (max-width: 900px) {
+    .caracteristicas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 480px) {
+    .caracteristicas {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==========================================
+   ALINEACIÓN UNIFORME DE LAS TARJETAS
+   ========================================== */
+
+.tarjeta-caracteristica {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.icono-caracteristica {
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.tarjeta-caracteristica h3 {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    margin: 0 0 12px 0 !important;
+    line-height: 1.3;
+}
+
+.tarjeta-caracteristica p {
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.6;
+}
+/* ==========================================
+   SECCIÓN ACERCA DE GENEJEC IA
+   ========================================== */
+
+.seccion-acerca {
+    padding: 45px 20px;
+    text-align: center;
+    scroll-margin-top: 110px;
+}
+
+/* Etiquetas superiores */
+
+.acerca-etiqueta {
+    color: #00C8FF !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* Títulos principales */
+
+.seccion-acerca h2 {
+    color: #F1F5F9 !important;
+    font-size: 34px !important;
+    font-weight: 800;
+}
+
+.seccion-acerca h2 span {
+    color: #00C8FF;
+}
+
+/* Línea decorativa */
+
+.acerca-linea {
+    width: 65px;
+    height: 3px;
+    background: #00C8FF;
+    margin: 10px auto 25px auto;
+    border-radius: 5px;
+}
+
+/* Descripción general */
+
+.acerca-descripcion {
+    max-width: 700px;
+    margin: 0 auto 35px auto;
+    color: #B6C8DD !important;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Distribución de tarjetas */
+
+.acerca-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Tarjetas de propósito y enfoque */
+
+.acerca-tarjeta {
+    background: linear-gradient(
+        145deg,
+        #14243A,
+        #0E1725
+    );
+    border: 1px solid #28435D;
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.acerca-icono {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.acerca-tarjeta h3 {
+    color: #00C8FF !important;
+    font-size: 20px !important;
+}
+
+.acerca-tarjeta p {
+    color: #B6C8DD !important;
+    line-height: 1.7;
+}
+
+.acerca-tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #00C8FF;
+    box-shadow: 0 0 22px rgba(0, 200, 255, 0.2);
+}
+
+
+/* ==========================================
+   EQUIPO CREADOR DEL PROYECTO
+   ========================================== */
+
+.seccion-equipo {
+    margin-top: 55px;
+    padding-top: 45px;
+    border-top: 1px solid #28435D;
+}
+
+/* Distribución de integrantes */
+
+.equipo-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Tarjeta de cada integrante */
+
+.equipo-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        145deg,
+        #14243A,
+        #0E1725
+    );
+    border: 1px solid #28435D;
+    border-radius: 12px;
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+}
+
+/* Avatar circular */
+
+.equipo-avatar {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #103653;
+    border: 2px solid #00C8FF;
+    border-radius: 50%;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+/* Nombre del integrante */
+
+.equipo-tarjeta h3 {
+    color: #F1F5F9 !important;
+    font-size: 18px !important;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+}
+
+/* Descripción del integrante */
+
+.equipo-tarjeta p {
+    color: #00C8FF !important;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Efecto luminoso */
+
+.equipo-tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: #00C8FF;
+    box-shadow: 0 0 25px rgba(0, 200, 255, 0.2);
+}
+
+/* Eslogan institucional */
+
+.acerca-eslogan {
+    color: #00C8FF !important;
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 40px;
+}
+
+
+/* ==========================================
+   ADAPTACIÓN A DISPOSITIVOS MÓVILES
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .acerca-tarjetas,
+    .equipo-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion-acerca h2 {
+        font-size: 26px !important;
+    }
+
+    .seccion-acerca {
+        padding: 30px 10px;
+        scroll-margin-top: 150px;
+    }
+
+    .equipo-tarjeta {
+        padding: 25px 15px;
+    }
+}
+/* ==========================================
+   AJUSTES FINALES DEL EQUIPO CREADOR
+   ========================================== */
+
+/* Centrado de las descripciones */
+
+.seccion-acerca .acerca-descripcion {
+    text-align: center !important;
+    margin: 0 auto 35px auto !important;
+}
+
+/* Iniciales de los integrantes */
+
+.equipo-avatar {
+    background: linear-gradient(
+        145deg,
+        #103653,
+        #14243A
+    );
+    color: #00C8FF;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.15);
+}
+
+/* Separación del eslogan institucional */
+
+.seccion-acerca .acerca-eslogan {
+    margin-top: 40px !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+}
+/* AVATARES PERSONALIZADOS DEL EQUIPO */
+
+.equipo-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.equipo-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(0, 200, 255, 0.25));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Animación al pasar el cursor */
+
+.equipo-tarjeta:hover .equipo-avatar img {
+    transform: translateY(-5px) scale(1.10);
+    filter: drop-shadow(0 0 16px rgba(0, 200, 255, 0.55));
+}
+/* ==========================================
+   PIE DE PÁGINA
+   ========================================== */
+
+.pie-pagina {
+    margin-top: 60px;
+    padding: 35px 25px 20px;
+    border-top: 1px solid #00C8FF;
+    background: rgba(11, 16, 25, 0.65);
+    border-radius: 0 0 12px 12px;
+}
+
+/* Distribución del contenido */
+
+.pie-contenido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+/* Identidad del proyecto */
+
+.pie-identidad h3 {
+    color: #F1F5F9 !important;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.pie-identidad h3 span {
+    color: #00C8FF;
+}
+
+.pie-identidad p {
+    color: #A9BED2;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Tecnologías utilizadas */
+
+.pie-tecnologias h4 {
+    color: #00C8FF !important;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.pie-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pie-etiquetas span {
+    padding: 7px 12px;
+    background: #142234;
+    border: 1px solid #30475D;
+    border-radius: 6px;
+    color: #C4D8EB;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.pie-etiquetas span:hover {
+    border-color: #00C8FF;
+    color: #00C8FF;
+    box-shadow: 0 0 12px rgba(0, 200, 255, 0.20);
+    transform: translateY(-3px);
+}
+
+/* Parte inferior */
+
+.pie-inferior {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #20354D;
+    text-align: center;
+}
+
+.pie-inferior p {
+    color: #A9BED2;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.pie-inferior .pie-frase {
+    color: #00C8FF;
+    font-style: italic;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 600px) {
+    .pie-contenido {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .pie-etiquetas {
+        justify-content: center;
+    }
+}
+/* =========================================
+   PRESENTACIÓN DE RESULTADOS
+   ========================================= */
+
+.resultado-encabezado {
+    text-align: center;
+    padding: 25px 0 30px;
+}
+
+.resultado-encabezado p {
+    color: #00C8FF;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.resultado-encabezado h2 {
+    color: #00C8FF;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.resultado-encabezado span {
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.resultado-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.estadistica-tarjeta {
+    background: linear-gradient(
+        145deg, #152438, #101925
+    );
+    border: 1px solid #30475D;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.estadistica-tarjeta:hover {
+    transform: translateY(-4px);
+    border-color: currentColor;
+    box-shadow: 0 0 18px #00C8FF15;
+}
+
+.estadistica-tarjeta h3 {
+    color: inherit !important;
+    font-size: 38px;
+    margin: 0;
+    padding: 0;
+}
+
+.estadistica-tarjeta p {
+    color: inherit !important;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0 0;
+}
+
+.estadistica-basico {
+    color: #4ADE80;
+}
+
+.estadistica-intermedio {
+    color: #FBBF24;
+}
+
+.estadistica-avanzado {
+    color: #F87171;
+}
+
+.resultado-total {
+    text-align: center;
+    color: #CBD5E1;
+    margin: 20px 0 35px;
+}
+
+@media (max-width: 600px) {
+    .resultado-estadisticas {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   PRESENTACIÓN DE RESULTADOS
+   ========================================= */
+
+.resultado-encabezado {
+    text-align: center;
+    padding: 25px 0 30px;
+}
+
+.resultado-encabezado p {
+    color: #00C8FF;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.resultado-encabezado h2 {
+    color: #00C8FF;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.resultado-encabezado span {
+    color: #CBD5E1;
+    font-size: 14px;
+}
+
+.resultado-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.estadistica-tarjeta {
+    background: linear-gradient(
+        145deg, #152438, #101925
+    );
+    border: 1px solid #30475D;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.estadistica-tarjeta:hover {
+    transform: translateY(-4px);
+    border-color: currentColor;
+    box-shadow: 0 0 18px #00C8FF15;
+}
+
+.estadistica-tarjeta h3 {
+    color: inherit !important;
+    font-size: 38px;
+    margin: 0;
+    padding: 0;
+}
+
+.estadistica-tarjeta p {
+    color: inherit !important;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0 0;
+}
+
+.estadistica-basico {
+    color: #4ADE80;
+}
+
+.estadistica-intermedio {
+    color: #FBBF24;
+}
+
+.estadistica-avanzado {
+    color: #F87171;
+}
+
+.resultado-total {
+    text-align: center;
+    color: #CBD5E1;
+    margin: 20px 0 35px;
+}
+
+@media (max-width: 600px) {
+    .resultado-estadisticas {
+        grid-template-columns: 1fr;
+    }
+}
+/* ========================================
+   PANEL DE VERIFICACIÓN MATEMÁTICA
+======================================== */
+
+.verificacion-panel {
+    background: linear-gradient(
+        135deg, #132235, #101923
+    );
+    border: 1px solid rgba(0, 191, 255, 0.25);
+    border-radius: 14px;
+    padding: 26px;
+    margin: 25px 0;
+}
+
+.verificacion-panel > h3 {
+    color: #00bfff;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.verificacion-descripcion {
+    color: #a8bfd3;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+/* Tarjetas de verificación */
+
+.verificacion-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0 26px;
+}
+
+.verificacion-tarjeta {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.verificacion-tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px rgba(0, 191, 255, 0.12);
+}
+
+.verificacion-tarjeta span {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.verificacion-tarjeta h3 {
+    color: inherit !important;
+    font-size: 32px;
+    margin: 8px 0;
+    padding: 0;
+}
+
+.verificacion-tarjeta p {
+    color: inherit;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Colores según el estado */
+
+.verificacion-correcto {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+.verificacion-incorrecto {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.3);
+}
+
+.verificacion-pendiente {
+    color: #facc15;
+    border-color: rgba(250, 204, 21, 0.3);
+}
+
+/* Barra de progreso */
+
+.verificacion-progreso-texto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.verificacion-progreso-texto strong {
+    color: #00bfff;
+    font-size: 18px;
+}
+
+.verificacion-barra {
+    width: 100%;
+    height: 9px;
+    background: #253548;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.verificacion-barra > div {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #0066cc, #00d4ff
+    );
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+/* Nota pedagógica */
+
+.verificacion-nota {
+    color: #94a9bd;
+    font-size: 12px;
+    line-height: 1.7;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 18px;
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 600px) {
+    .verificacion-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .verificacion-panel {
+        padding: 16px;
+    }
+}
