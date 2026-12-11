@@ -327,6 +327,7 @@ if generar:
                     st.error(mensaje)
                 
 
+
 # Presentación de resultados
 if "resultado" in st.session_state:
 
@@ -465,13 +466,42 @@ if "resultado" in st.session_state:
 
     st.subheader("Descargar ficha de ejercicios")
 
+    modo_exportacion = st.radio(
+        "Selecciona el contenido que deseas descargar",
+        options=["ejercicios", "solucionario", "completo"],
+        format_func=lambda modo: {
+            "ejercicios": "Solo ejercicios (estudiante)",
+            "solucionario": "Solo solucionario (docente)",
+            "completo": "Ficha completa"
+        }[modo],
+        index=2,
+        horizontal=True,
+        key="modo_exportacion"
+    )
+
+    descripciones = {
+        "ejercicios": (
+            "Incluye únicamente los enunciados de los ejercicios."
+        ),
+        "solucionario": (
+            "Incluye procedimientos, respuestas y "
+            "verificación matemática."
+        ),
+        "completo": (
+            "Incluye los ejercicios, el solucionario "
+            "y la verificación matemática."
+        )
+    }
+
+    st.caption(descripciones[modo_exportacion])
+
     col_md, col_word, col_pdf = st.columns(3)
 
     with col_md:
         st.download_button(
-            label="Descargar Markdown",
+            label="Descargar Markdown completo",
             data=st.session_state["resultado"],
-            file_name="ejercicios_genejec.md",
+            file_name="ejercicios_genejec_completo.md",
             mime="text/markdown",
             on_click="ignore"
         )
@@ -480,18 +510,24 @@ if "resultado" in st.session_state:
         if "ficha" in st.session_state:
             try:
                 documento_word = exportar_word(
-                    st.session_state["ficha"]
+                    st.session_state["ficha"],
+                    modo=modo_exportacion
                 )
 
                 st.download_button(
                     label="Descargar Word",
                     data=documento_word,
-                    file_name="ejercicios_genejec.docx",
+                    file_name=f"genejec_{modo_exportacion}.docx",
                     mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                     on_click="ignore"
                 )
 
-            except Exception:
+            except Exception as error:
+                logger.error(
+                    "Fallo de exportación Word | Tipo: %s",
+                    type(error).__name__
+                )
+
                 st.error(
                     "No se pudo preparar el documento Word."
                 )
@@ -500,18 +536,24 @@ if "resultado" in st.session_state:
         if "ficha" in st.session_state:
             try:
                 documento_pdf = exportar_pdf(
-                    st.session_state["ficha"]
+                    st.session_state["ficha"],
+                    modo=modo_exportacion
                 )
 
                 st.download_button(
                     label="Descargar PDF",
                     data=documento_pdf,
-                    file_name="ejercicios_genejec.pdf",
+                    file_name=f"genejec_{modo_exportacion}.pdf",
                     mime="application/pdf",
                     on_click="ignore"
                 )
 
-            except Exception:
+            except Exception as error:
+                logger.error(
+                    "Fallo de exportación PDF | Tipo: %s",
+                    type(error).__name__
+                )
+
                 st.error(
                     "No se pudo preparar el documento PDF."
                 )

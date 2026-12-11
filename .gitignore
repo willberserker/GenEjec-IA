@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .env
 .streamlit/secrets.toml
+# Documentos generados durante las pruebas
+prueba_*.pdf
+prueba_*.docx
