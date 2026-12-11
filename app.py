@@ -6,6 +6,9 @@ from pathlib import Path
 from textwrap import dedent
 import base64
 from modelos import Ejercicio, FichaEjercicios
+from google.genai import errors
+from gestor_errores import interpretar_error
+import logging
 
 # Configuración de la página
 st.set_page_config(
@@ -13,6 +16,14 @@ st.set_page_config(
     page_icon="📐",
     layout="wide"
 )
+
+# Configuración del registro de errores
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+logger = logging.getLogger("GenEjec-IA")
 
 # ==========================================
 # CONFIGURACIÓN DEL DISEÑO VISUAL
@@ -248,6 +259,7 @@ if generar:
         with st.spinner("Generando ejercicios matemáticos..."):
 
             try:
+                 
 
                 ficha = generar_ficha(
                     grado=grado,
@@ -267,11 +279,52 @@ if generar:
 
                 st.success("Ejercicios generados correctamente.")
 
+            except errors.APIError as error:
+
+                if error.code == 503:
+                    st.warning(
+                        "El servicio de inteligencia artificial está "
+                        "temporalmente saturado. Inténtalo nuevamente "
+                        "en unos minutos."
+                    )
+
+                elif error.code == 429:
+                    st.warning(
+                        "Se ha alcanzado el límite de solicitudes "
+                        "del servicio. Inténtalo más tarde."
+                    )
+
+                elif error.code in (401, 403):
+                    st.error(
+                        "Existe un problema con la configuración "
+                        "o los permisos del servicio de inteligencia artificial."
+                    )
+
+                elif error.code == 500:
+                    st.error(
+                        "El servicio de inteligencia artificial presenta "
+                        "un problema interno temporal."
+                    )
+
+                else:
+                    st.error(
+                        "No se pudo completar la generación de ejercicios."
+                    )
+
             except Exception as error:
-                st.error(
-                    "No se pudieron generar los ejercicios. "
-                    "Revisa la conexión y la configuración de Gemini."
+
+                nivel, mensaje = interpretar_error(error)
+
+                logger.error(
+                    "Fallo de generación | Tipo: %s | Código: %s",
+                    type(error).__name__,
+                    getattr(error, "code", "Sin código")
                 )
+
+                if nivel == "warning":
+                    st.warning(mensaje)
+                else:
+                    st.error(mensaje)
                 
 
 # Presentación de resultados
