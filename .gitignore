@@ -6,3 +6,5 @@ __pycache__/
 # Documentos generados durante las pruebas
 prueba_*.pdf
 prueba_*.docx
+# Archivo temporal de pruebas de interfaz
+prueba_interfaz_fichas.py

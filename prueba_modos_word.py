@@ -2,6 +2,23 @@ from modelos import Ejercicio, FichaEjercicios
 from exportador_word import exportar_word
 from docx import Document
 
+
+# Obtener el texto de párrafos y tablas
+def obtener_textos(contenedor):
+
+    textos = [
+        parrafo.text
+        for parrafo in contenedor.paragraphs
+    ]
+
+    for tabla in contenedor.tables:
+        for fila in tabla.rows:
+            for celda in fila.cells:
+                textos.extend(obtener_textos(celda))
+
+    return textos
+
+
 # Crear una ficha de prueba sin utilizar Gemini
 ficha = FichaEjercicios(
     titulo="Ficha de prueba",
@@ -23,8 +40,10 @@ ficha = FichaEjercicios(
     ]
 )
 
-# Modalidades que vamos a comprobar
+
+# Modalidades de exportación
 modos = ["ejercicios", "solucionario", "completo"]
+
 
 for modo in modos:
 
@@ -33,42 +52,54 @@ for modo in modos:
     # Leer el documento generado
     documento = Document(archivo)
 
-    textos = [
-        parrafo.text
-        for parrafo in documento.paragraphs
-    ]
+    # Obtener texto de párrafos y tablas
+    textos = obtener_textos(documento)
 
-    tiene_ejercicios = "Nivel Básico" in textos
-    tiene_solucionario = "Solucionario" in textos
-    tiene_verificacion = (
-        "Resumen de verificación matemática" in textos
+    contenido = "\n".join(textos).casefold()
+
+    tiene_ejercicios = (
+        "resuelve la ecuación" in contenido
     )
+
+    tiene_solucionario = (
+        "solucionario" in contenido
+        and "restamos 5" in contenido
+        and "dividimos entre 3" in contenido
+    )
+
+    tiene_verificacion = (
+        "resumen de verificación matemática" in contenido
+        and "verificación matemática: correcto" in contenido
+    )
+
+    # Mostrar resultados
+    print(f"Modo: {modo}")
+    print(f"Ejercicios: {tiene_ejercicios}")
+    print(f"Solucionario: {tiene_solucionario}")
+    print(f"Verificación: {tiene_verificacion}")
 
     # Comprobar el contenido esperado
     assert tiene_ejercicios == (
         modo in ("ejercicios", "completo")
-    )
+    ), f"Error en los ejercicios del modo {modo}"
 
     assert tiene_solucionario == (
         modo in ("solucionario", "completo")
-    )
+    ), f"Error en el solucionario del modo {modo}"
 
     assert tiene_verificacion == (
         modo in ("solucionario", "completo")
-    )
+    ), f"Error en la verificación del modo {modo}"
 
-    # Guardar el documento para revisión visual
+    # Guardar documento para revisión visual
     nombre = f"prueba_word_{modo}.docx"
 
     with open(nombre, "wb") as salida:
         salida.write(archivo.getvalue())
 
-    print(f"Modo: {modo}")
-    print(f"Ejercicios: {tiene_ejercicios}")
-    print(f"Solucionario: {tiene_solucionario}")
-    print(f"Verificación: {tiene_verificacion}")
     print(f"Archivo generado: {nombre}")
     print("Prueba superada")
     print("-" * 45)
+
 
 print("Todas las pruebas se completaron correctamente.")

@@ -495,6 +495,55 @@ if "resultado" in st.session_state:
 
     st.caption(descripciones[modo_exportacion])
 
+    modo_cuadricula = "automatico"
+    filas_cuadricula = 8
+
+    if modo_exportacion in ("ejercicios", "completo"):
+
+        st.markdown("#### Espacio de desarrollo")
+
+        modo_cuadricula = st.radio(
+            "Selecciona el tipo de cuadrícula",
+            options=[
+                "automatico",
+                "personalizado",
+                "ninguno"
+            ],
+            format_func=lambda modo: {
+                "automatico": "Automática según dificultad",
+                "personalizado": "Personalizada",
+                "ninguno": "Sin cuadrícula"
+            }[modo],
+            horizontal=True,
+            key="modo_cuadricula"
+        )
+
+        if modo_cuadricula == "automatico":
+
+            st.caption(
+                "Básico: 6 filas | "
+                "Intermedio: 8 filas | "
+                "Avanzado: 10 filas"
+            )
+
+        elif modo_cuadricula == "personalizado":
+
+            filas_cuadricula = st.slider(
+                "Número de filas por ejercicio",
+                min_value=2,
+                max_value=20,
+                value=8,
+                step=1,
+                key="filas_cuadricula"
+            )
+
+        else:
+
+            st.caption(
+                "Los ejercicios se exportarán "
+                "sin cuadrículas de desarrollo."
+            )
+
     col_md, col_word, col_pdf = st.columns(3)
 
     with col_md:
@@ -511,7 +560,9 @@ if "resultado" in st.session_state:
             try:
                 documento_word = exportar_word(
                     st.session_state["ficha"],
-                    modo=modo_exportacion
+                    modo=modo_exportacion,
+                    modo_cuadricula=modo_cuadricula,
+                    filas_personalizadas=filas_cuadricula
                 )
 
                 st.download_button(
@@ -537,7 +588,9 @@ if "resultado" in st.session_state:
             try:
                 documento_pdf = exportar_pdf(
                     st.session_state["ficha"],
-                    modo=modo_exportacion
+                    modo=modo_exportacion,
+                    modo_cuadricula=modo_cuadricula,
+                    filas_personalizadas=filas_cuadricula
                 )
 
                 st.download_button(
