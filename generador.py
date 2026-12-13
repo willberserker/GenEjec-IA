@@ -139,7 +139,11 @@ def generar_ficha(
 
     return ficha
 
-def verificar_ficha(ficha):
+
+@st.cache_data(show_spinner=False, max_entries=128)
+def _verificar_ficha_cache(ficha_json):
+    ficha = FichaEjercicios.model_validate_json(ficha_json)
+
     resultados = []
 
     for ejercicio in ficha.ejercicios:
@@ -154,6 +158,13 @@ def verificar_ficha(ficha):
         })
 
     return resultados
+
+
+def verificar_ficha(ficha):
+    return _verificar_ficha_cache(
+        ficha.model_dump_json()
+    )
+
 
 def generar_ejercicios(
     grado,

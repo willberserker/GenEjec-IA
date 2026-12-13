@@ -1,7 +1,6 @@
 import streamlit as st
 from generador import generar_ficha, ficha_a_markdown, verificar_ficha
-from exportador_word import exportar_word
-from exportador_pdf import exportar_pdf
+from cache_exportacion import preparar_word, preparar_pdf
 from pathlib import Path
 from textwrap import dedent
 import base64
@@ -9,6 +8,12 @@ from modelos import Ejercicio, FichaEjercicios
 from google.genai import errors
 from gestor_errores import interpretar_error
 import logging
+from control_consumo import (
+    comprobar_consumo,
+    registrar_generacion,
+    obtener_generaciones_restantes,
+    MAX_GENERACIONES_SESION
+)
 
 # Configuración de la página
 st.set_page_config(
@@ -163,6 +168,15 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+generaciones_restantes = obtener_generaciones_restantes()
+
+indicador_consumo = st.empty()
+
+indicador_consumo.caption(
+    f"Generaciones disponibles en esta sesión: "
+    f"{generaciones_restantes} de {MAX_GENERACIONES_SESION}"
+)
+
 with st.form("formulario_ejercicios"):
 
     st.subheader("Configuración pedagógica")
@@ -254,12 +268,22 @@ if generar:
     elif total > 15:
         st.warning("Genera un máximo de 15 ejercicios por solicitud.")
 
+    elif not comprobar_consumo()[0]:
+        st.warning(comprobar_consumo()[1])
+
     else:
 
         with st.spinner("Generando ejercicios matemáticos..."):
 
             try:
-                 
+
+                registrar_generacion()
+
+                indicador_consumo.caption(
+                    f"Generaciones disponibles en esta sesión: "
+                    f"{obtener_generaciones_restantes()} "
+                    f"de {MAX_GENERACIONES_SESION}"
+                )
 
                 ficha = generar_ficha(
                     grado=grado,
@@ -558,8 +582,8 @@ if "resultado" in st.session_state:
     with col_word:
         if "ficha" in st.session_state:
             try:
-                documento_word = exportar_word(
-                    st.session_state["ficha"],
+                documento_word = preparar_word(
+                    st.session_state["ficha"].model_dump_json(),
                     modo=modo_exportacion,
                     modo_cuadricula=modo_cuadricula,
                     filas_personalizadas=filas_cuadricula
@@ -586,8 +610,8 @@ if "resultado" in st.session_state:
     with col_pdf:
         if "ficha" in st.session_state:
             try:
-                documento_pdf = exportar_pdf(
-                    st.session_state["ficha"],
+                documento_pdf = preparar_pdf(
+                    st.session_state["ficha"].model_dump_json(),
                     modo=modo_exportacion,
                     modo_cuadricula=modo_cuadricula,
                     filas_personalizadas=filas_cuadricula
