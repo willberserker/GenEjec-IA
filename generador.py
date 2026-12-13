@@ -5,6 +5,7 @@ from google.genai import types
 from modelos import FichaEjercicios
 from collections import Counter
 from verificador import verificar_ecuacion
+from control_cuota_global import reservar_solicitud_global
 
 
 def generar_ficha(
@@ -82,6 +83,10 @@ def generar_ficha(
     en formato x = valor.
     Ejemplo: x = 5 o x = 3/2.
     """
+    permitido, mensaje = reservar_solicitud_global()
+
+    if not permitido:
+        raise RuntimeError(mensaje)
 
     respuesta = cliente.models.generate_content(
         model="gemini-3.1-flash-lite",
